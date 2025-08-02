@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Gates</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toolbar">
+    <button data-gate="INPUT">Input</button>
+    <button data-gate="AND">AND</button>
+    <button data-gate="OR">OR</button>
+    <button data-gate="NOT">NOT</button>
+    <button data-gate="NAND">NAND</button>
+    <button data-gate="NOR">NOR</button>
+    <button data-gate="XOR">XOR</button>
+    <button data-gate="XNOR">XNOR</button>
+    <button data-gate="OUTPUT">Output</button>
+    <button id="simulate">Run Simulation</button>
+    <button id="clear">Clear All</button>
+    <button id="show-truth">Show Truth Table</button>
+  </div>
+  <div id="canvas-wrapper">
+    <canvas id="circuit-canvas" width="2000" height="2000"></canvas>
+    <div id="status">Click a gate type, then click on canvas to place it</div>
+  </div>
+  
+  <div id="truth-modal" class="modal">
+    <div class="modal-content">
+      <h2>Truth Table</h2>
+      <div id="truth-table-container"></div>
+      <button id="close-truth" style="margin-top: 15px;">Close</button>
+    </div>
+  </div>
+
+<script src="main.js"></script>
+</body>
+</html>

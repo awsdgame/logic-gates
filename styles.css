@@ -1,0 +1,135 @@
+:root {
+      --gate-color: #3498db;
+      --input-color: #2ecc71;
+      --output-color: #e74c3c;
+      --wire-color: #7f8c8d;
+      --active-color: #f1c40f;
+      --bg-color: #f5f5f5;
+      --toolbar-bg: #2c3e50;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: var(--bg-color);
+      overflow: hidden;
+    }
+    
+    #toolbar {
+      background: var(--toolbar-bg);
+      color: white;
+      padding: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+    
+    #toolbar button {
+      padding: 8px 12px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: all 0.2s;
+      min-width: 80px;
+    }
+    
+    #toolbar button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    
+    #toolbar button[data-gate="INPUT"] {
+      background: var(--input-color);
+    }
+    
+    #toolbar button[data-gate="OUTPUT"] {
+      background: var(--output-color);
+    }
+    
+    #toolbar button[data-gate]:not([data-gate="INPUT"]):not([data-gate="OUTPUT"]) {
+      background: var(--gate-color);
+    }
+    
+    #simulate {
+      background: #27ae60;
+      color: white;
+      margin-left: auto;
+    }
+    
+    #clear {
+      background: #e74c3c;
+      color: white;
+    }
+    
+    #canvas-wrapper {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+    }
+    
+    canvas {
+      background: var(--bg-color);
+      display: block;
+    }
+    
+    #status {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .gate-value {
+      position: absolute;
+      font-weight: bold;
+      pointer-events: none;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow: auto;
+    }
+    
+    .truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    
+    .truth-table th, .truth-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    
+    .truth-table th {
+      background: #f2f2f2;
+    }
